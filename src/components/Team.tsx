@@ -121,7 +121,7 @@ export default function Team() {
           role="region"
           aria-label="Team members"
           aria-roledescription="carousel"
-          data-lenis-prevent-touch
+          data-lenis-prevent-horizontal
           className="scrollbar-none -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[9vw] pb-2 [touch-action:pan-x_pan-y] md:hidden"
         >
           {team.map((member, index) => (

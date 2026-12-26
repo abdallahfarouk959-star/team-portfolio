@@ -300,7 +300,7 @@ export default function CaseStudies() {
             role="region"
             aria-label="Projects"
             aria-roledescription="carousel"
-            data-lenis-prevent-touch
+            data-lenis-prevent-horizontal
             className="scrollbar-none -mx-4 flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto px-[6vw] pb-2 [touch-action:pan-x_pan-y] sm:-mx-6"
           >
             {caseStudies.map((project, index) => (
