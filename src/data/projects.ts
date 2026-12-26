@@ -45,7 +45,7 @@ export const caseStudies: CaseStudy[] = [
     arabicLabel: 'إتقان',
     category: 'Full-Stack EdTech Platform',
     language: 'AR · RTL',
-    demo: 'https://etqan-staging.etqan-ao.workers.dev/',
+    demo: 'https://etqan.etqan-ao.workers.dev/',
     cover: etqanCover,
     description: 'Helps university students study course materials, take interactive exams, and review their results.',
     highlights: [

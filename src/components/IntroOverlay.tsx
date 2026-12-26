@@ -1,7 +1,7 @@
 import { type ReactNode, useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { useLenis } from 'lenis/react';
 
-const seenKey = 'ao_nexus_intro_seen';
+const seenKey = 'ao_nexus_intro_seen_v2';
 const reducedMotion = '(prefers-reduced-motion: reduce)';
 
 function initialVisit() {
