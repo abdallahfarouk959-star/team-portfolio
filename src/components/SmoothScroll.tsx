@@ -43,6 +43,14 @@ function ScrollSync() {
     function refresh() {
       if (active) ScrollTrigger.refresh(true);
     }
+    // Lazy images can finish after window.load. Coalesce a whole row into one refresh.
+    let refreshFrame = 0;
+    function onImageLoad(event: Event) {
+      if (!(event.target instanceof HTMLImageElement) || event.target.loading !== 'lazy') return;
+      cancelAnimationFrame(refreshFrame);
+      refreshFrame = requestAnimationFrame(refresh);
+    }
+    document.addEventListener('load', onImageLoad, true);
     document.addEventListener('click', onAnchor);
     document.fonts.ready.then(refresh);
     if (document.readyState === 'complete') refresh();
@@ -50,6 +58,8 @@ function ScrollSync() {
 
     return () => {
       active = false;
+      document.removeEventListener('load', onImageLoad, true);
+      cancelAnimationFrame(refreshFrame);
       document.removeEventListener('click', onAnchor);
       window.removeEventListener('load', refresh);
       gsap.ticker.remove(tick);

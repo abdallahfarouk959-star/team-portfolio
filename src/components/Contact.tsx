@@ -42,17 +42,17 @@ export default function Contact() {
             <div className="space-y-6">
               <div className="grid sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-[10px] font-mono text-muted uppercase tracking-widest">Full Name</label>
-                  <input type="text" className="w-full bg-elevated border border-line rounded-lg px-4 py-3 focus:outline-none focus:border-accent transition-colors text-foreground" placeholder="John Doe" />
+                  <label htmlFor="contact-name" className="text-[10px] font-mono text-muted uppercase tracking-widest">Full Name</label>
+                  <input type="text" id="contact-name" className="w-full bg-elevated border border-line rounded-lg px-4 py-3 focus:outline-none focus:border-accent transition-colors text-foreground" placeholder="John Doe" />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[10px] font-mono text-muted uppercase tracking-widest">Email Address</label>
-                  <input type="email" className="w-full bg-elevated border border-line rounded-lg px-4 py-3 focus:outline-none focus:border-accent transition-colors text-foreground" placeholder="john@company.com" />
+                  <label htmlFor="contact-email" className="text-[10px] font-mono text-muted uppercase tracking-widest">Email Address</label>
+                  <input type="email" id="contact-email" className="w-full bg-elevated border border-line rounded-lg px-4 py-3 focus:outline-none focus:border-accent transition-colors text-foreground" placeholder="john@company.com" />
                 </div>
               </div>
               <div className="space-y-2">
-                <label className="text-[10px] font-mono text-muted uppercase tracking-widest">Project Scope</label>
-                <textarea rows={4} className="w-full bg-elevated border border-line rounded-lg px-4 py-3 focus:outline-none focus:border-accent transition-colors text-foreground resize-none" placeholder="Briefly describe your technical requirements..." />
+                <label htmlFor="contact-scope" className="text-[10px] font-mono text-muted uppercase tracking-widest">Project Scope</label>
+                <textarea rows={4} id="contact-scope" className="w-full bg-elevated border border-line rounded-lg px-4 py-3 focus:outline-none focus:border-accent transition-colors text-foreground resize-none" placeholder="Briefly describe your technical requirements..." />
               </div>
               <button className="w-full py-4 rounded-lg bg-accent text-accent-fg font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-all group">
                 Consult Our Engineers

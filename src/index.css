@@ -46,6 +46,17 @@
 }
 
 @layer components {
+  /* Keep profile links visible on touchscreens, including hybrid devices. */
+  @media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+    .group:not(:hover) .team-social:not(:focus-within) {
+      opacity: 0;
+    }
+  }
+
+  #team [data-reveal]:focus-within {
+    opacity: 1 !important;
+  }
+
   .circuit-background {
     --edge: 3%;
     --fade: 14%;

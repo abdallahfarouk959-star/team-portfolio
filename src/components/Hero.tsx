@@ -37,7 +37,7 @@ export default function Hero() {
               <Magnet>
                 <a href="#contact" className="px-8 py-4 rounded-lg bg-accent text-accent-fg font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-all group">
                   Consult Our Engineers
-                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <ChevronRight className="w-4 h-4 motion-safe:group-hover:translate-x-1 transition-transform" />
                 </a>
               </Magnet>
               <a href="#case-studies" className="px-8 py-4 rounded-lg bg-surface border border-line text-foreground font-bold flex items-center justify-center gap-2 hover:bg-elevated transition-all">

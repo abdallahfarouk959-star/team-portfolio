@@ -1,34 +1,6 @@
+import { caseStudies } from '../data/projects';
 import { useReveal } from './useReveal';
 import { ArrowUpRight, Server, Layout, Smartphone, Cloud } from 'lucide-react';
-
-const caseStudies = [
-  {
-    title: "NexaStream: Optimizing Real-Time Data Throughput",
-    problem: "The client faced 40% user churn due to legacy infrastructure latency and an unintuitive mobile UI.",
-    solution: "We re-architected the backend into a microservices pattern and deployed a native Flutter application to unify the cross-platform experience.",
-    impact: "99.9% uptime achieved and a 150% increase in user retention within the first quarter.",
-    stack: {
-      backend: ["Node.js", "Go", "PostgreSQL"],
-      frontend: ["React", "TypeScript"],
-      mobile: ["Flutter", "Dart"],
-      infra: ["AWS", "Kubernetes", "Terraform"]
-    },
-    image: "https://picsum.photos/seed/tech1/800/600"
-  },
-  {
-    title: "QuantumPay: Scaling Fintech Infrastructure",
-    problem: "Transaction processing bottlenecks during peak hours led to significant revenue loss and customer frustration.",
-    solution: "Implemented a distributed event-driven architecture using Kafka and optimized database indexing for high-concurrency writes.",
-    impact: "Reduced processing latency by 85% and handled 10x peak load without performance degradation.",
-    stack: {
-      backend: ["Java", "Spring Boot", "Kafka"],
-      frontend: ["Next.js", "Tailwind"],
-      mobile: ["Swift", "Kotlin"],
-      infra: ["GCP", "Docker", "Redis"]
-    },
-    image: "https://picsum.photos/seed/tech2/800/600"
-  }
-];
 
 export default function CaseStudies() {
   const section = useReveal();
@@ -112,10 +84,12 @@ export default function CaseStudies() {
               </div>
 
               <div className="order-1 lg:order-2 glass-card aspect-video relative group overflow-hidden">
-                <img 
-                  src={study.image} 
+                <img
+                  src={study.image}
+                  loading="lazy"
+                  decoding="async"
                   alt={study.title}
-                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 motion-safe:group-hover:scale-105 transition-all duration-700"
                   referrerPolicy="no-referrer"
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-page/80 to-transparent opacity-60" />
