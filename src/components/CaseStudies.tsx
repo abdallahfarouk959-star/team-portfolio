@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { useReveal } from './useReveal';
 import { ArrowUpRight, Server, Layout, Smartphone, Cloud } from 'lucide-react';
 
 const caseStudies = [
@@ -31,80 +31,80 @@ const caseStudies = [
 ];
 
 export default function CaseStudies() {
+  const section = useReveal();
+
   return (
-    <section id="case-studies" className="py-32 px-6 bg-white/[0.01]">
+    <section ref={section} id="case-studies" className="py-32 px-6 bg-transparent">
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div data-reveal className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div className="max-w-2xl">
             <h2 className="text-4xl md:text-5xl font-bold mb-6">Proven Track Record.</h2>
-            <p className="text-gray-400 text-lg">
+            <p className="text-muted text-lg">
               Demonstrating excellence through a logic-first narrative and data-driven results.
             </p>
           </div>
-          <div className="text-[10px] font-mono text-gray-500 uppercase tracking-widest">
+          <div className="text-[10px] font-mono text-muted uppercase tracking-widest">
             Selected Works / 2024-2025
           </div>
         </div>
 
         <div className="grid gap-20">
           {caseStudies.map((study, index) => (
-            <motion.div
+            <div
+              data-reveal
               key={index}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
               className="grid lg:grid-cols-2 gap-12 items-start"
             >
               <div className="order-2 lg:order-1">
                 <h3 className="text-2xl md:text-3xl font-bold mb-8 flex items-center gap-3">
                   {study.title}
-                  <ArrowUpRight className="w-6 h-6 text-brand-primary opacity-50" />
+                  <ArrowUpRight className="w-6 h-6 text-accent opacity-50" />
                 </h3>
                 
                 <div className="space-y-8">
                   <div>
-                    <h4 className="text-xs font-mono text-brand-primary uppercase tracking-widest mb-3">The Problem</h4>
-                    <p className="text-gray-300 leading-relaxed">{study.problem}</p>
+                    <h4 className="text-xs font-mono text-accent uppercase tracking-widest mb-3">The Problem</h4>
+                    <p className="text-muted leading-relaxed">{study.problem}</p>
                   </div>
                   
                   <div>
-                    <h4 className="text-xs font-mono text-brand-primary uppercase tracking-widest mb-3">The Solution</h4>
-                    <p className="text-gray-300 leading-relaxed">{study.solution}</p>
+                    <h4 className="text-xs font-mono text-accent uppercase tracking-widest mb-3">The Solution</h4>
+                    <p className="text-muted leading-relaxed">{study.solution}</p>
                   </div>
 
                   <div className="grid grid-cols-2 gap-6 pt-4">
                     <div className="flex gap-3">
-                      <Server className="w-5 h-5 text-gray-500 shrink-0" />
+                      <Server className="w-5 h-5 text-muted shrink-0" />
                       <div>
-                        <div className="text-[10px] font-mono text-gray-500 uppercase mb-1">Backend</div>
-                        <div className="text-xs text-white">{study.stack.backend.join(", ")}</div>
+                        <div className="text-[10px] font-mono text-muted uppercase mb-1">Backend</div>
+                        <div className="text-xs text-foreground">{study.stack.backend.join(", ")}</div>
                       </div>
                     </div>
                     <div className="flex gap-3">
-                      <Layout className="w-5 h-5 text-gray-500 shrink-0" />
+                      <Layout className="w-5 h-5 text-muted shrink-0" />
                       <div>
-                        <div className="text-[10px] font-mono text-gray-500 uppercase mb-1">Frontend</div>
-                        <div className="text-xs text-white">{study.stack.frontend.join(", ")}</div>
+                        <div className="text-[10px] font-mono text-muted uppercase mb-1">Frontend</div>
+                        <div className="text-xs text-foreground">{study.stack.frontend.join(", ")}</div>
                       </div>
                     </div>
                     <div className="flex gap-3">
-                      <Smartphone className="w-5 h-5 text-gray-500 shrink-0" />
+                      <Smartphone className="w-5 h-5 text-muted shrink-0" />
                       <div>
-                        <div className="text-[10px] font-mono text-gray-500 uppercase mb-1">Mobile</div>
-                        <div className="text-xs text-white">{study.stack.mobile.join(", ")}</div>
+                        <div className="text-[10px] font-mono text-muted uppercase mb-1">Mobile</div>
+                        <div className="text-xs text-foreground">{study.stack.mobile.join(", ")}</div>
                       </div>
                     </div>
                     <div className="flex gap-3">
-                      <Cloud className="w-5 h-5 text-gray-500 shrink-0" />
+                      <Cloud className="w-5 h-5 text-muted shrink-0" />
                       <div>
-                        <div className="text-[10px] font-mono text-gray-500 uppercase mb-1">Infrastructure</div>
-                        <div className="text-xs text-white">{study.stack.infra.join(", ")}</div>
+                        <div className="text-[10px] font-mono text-muted uppercase mb-1">Infrastructure</div>
+                        <div className="text-xs text-foreground">{study.stack.infra.join(", ")}</div>
                       </div>
                     </div>
                   </div>
 
-                  <div className="pt-6 border-t border-white/5">
-                    <div className="inline-block px-4 py-2 rounded bg-brand-primary/10 border border-brand-primary/20 text-brand-primary font-bold text-sm">
+                  <div className="pt-6 border-t border-line">
+                    <div className="inline-block px-4 py-2 rounded bg-elevated border border-line text-accent font-bold text-sm">
                       Impact: {study.impact}
                     </div>
                   </div>
@@ -118,9 +118,9 @@ export default function CaseStudies() {
                   className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
                   referrerPolicy="no-referrer"
                 />
-                <div className="absolute inset-0 bg-linear-to-t from-bg-dark/80 to-transparent opacity-60" />
+                <div className="absolute inset-0 bg-linear-to-t from-page/80 to-transparent opacity-60" />
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

@@ -4,31 +4,73 @@
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  
-  --color-brand-primary: #0ea5e9;
-  --color-brand-secondary: #6366f1;
-  --color-bg-dark: #0a0a0a;
-  --color-bg-card: #141414;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #09090B;
+  --surface: #121215;
+  --surface-elevated: #18181B;
+  --border: #27272A;
+  --text: #FAFAFA;
+  --text-muted: #A1A1AA;
+  --accent: #FFFFFF;
+  --accent-fg: #09090B;
+  --status: #22C55E;
+}
+
+@theme inline {
+  --color-page: var(--bg);
+  --color-surface: var(--surface);
+  --color-elevated: var(--surface-elevated);
+  --color-line: var(--border);
+  --color-foreground: var(--text);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-status: var(--status);
 }
 
 @layer base {
+  html {
+    background: var(--bg);
+  }
+
   body {
-    @apply bg-bg-dark text-gray-300 font-sans antialiased selection:bg-brand-primary/30;
+    @apply bg-page text-foreground font-sans antialiased selection:bg-accent selection:text-accent-fg;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply text-white font-semibold tracking-tight;
+    @apply font-semibold tracking-tight;
   }
 }
 
-.glass-card {
-  @apply bg-bg-card border border-white/5 rounded-xl overflow-hidden backdrop-blur-sm;
+@layer components {
+  .circuit-background {
+    --edge: 3%;
+    --fade: 14%;
+    mask-image: linear-gradient(to right, black var(--edge), transparent var(--fade),
+      transparent calc(100% - var(--fade)), black calc(100% - var(--edge)));
+  }
+
+  @media (width < 640px) {
+    .circuit-background {
+      --fade: 10%;
+    }
+  }
+
+  .glass-card {
+    @apply bg-surface border border-line rounded-xl overflow-hidden;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-linear-to-r from-accent to-muted;
+  }
 }
 
-.gradient-text {
-  @apply bg-clip-text text-transparent bg-linear-to-r from-white to-gray-400;
-}
-
-.brand-gradient {
-  @apply bg-linear-to-r from-brand-primary to-brand-secondary;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }

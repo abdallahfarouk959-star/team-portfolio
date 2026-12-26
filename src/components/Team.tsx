@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { useReveal } from './useReveal';
 import { Github, Linkedin, Twitter } from "lucide-react";
 // استيراد صور أعضاء الفريق
 import adhamAshraf from "../assets/Adham Ashraf.jpeg";
@@ -91,12 +91,14 @@ const team = [
 ];
 
 export default function Team() {
+  const section = useReveal();
+
   return (
-    <section id="team" className="py-32 px-6">
+    <section ref={section} id="team" className="py-32 px-6">
       <div className="max-w-7xl mx-auto">
-        <div className="mb-20 text-center">
+        <div data-reveal className="mb-20 text-center">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">Meet Our Team</h2>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+          <p className="text-muted text-lg max-w-2xl mx-auto">
             A collective of strategic thinkers and high-performance engineers
             dedicated to technical excellence and business-driven outcomes.
           </p>
@@ -104,15 +106,12 @@ export default function Team() {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {team.map((member, index) => (
-            <motion.div
+            <div
+              data-reveal
               key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
               className="group"
             >
-              <div className="glass-card p-4 bg-white/[0.02] hover:bg-white/[0.05] transition-all duration-500">
+              <div className="glass-card p-4 hover:bg-elevated transition-all duration-500">
                 <div className="aspect-square rounded-lg overflow-hidden mb-6 relative">
                   <img
                     src={member.image}
@@ -120,27 +119,27 @@ export default function Team() {
                     className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700"
                     referrerPolicy="no-referrer"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-6 gap-4">
+                  <div className="absolute inset-0 bg-linear-to-t from-page/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-6 gap-4">
                     {/* رابط لينكد إن */}
                     <a
                       href={member.social?.linkedin || "#"}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-8 h-8 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center hover:bg-blue-600 transition-colors"
+                      className="w-8 h-8 rounded-full bg-surface backdrop-blur-md flex items-center justify-center hover:bg-elevated transition-colors"
                     >
-                      <Linkedin className="w-4 h-4 text-white" />
+                      <Linkedin className="w-4 h-4 text-foreground" />
                     </a>
                   </div>
                 </div>
 
-                <h3 className="text-lg font-bold text-white mb-1">
+                <h3 className="text-lg font-bold text-foreground mb-1">
                   {member.name}
                 </h3>
-                <div className="text-xs font-mono text-brand-primary uppercase tracking-widest mb-3">
+                <div className="text-xs font-mono text-accent uppercase tracking-widest mb-3">
                   {member.role}
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>
