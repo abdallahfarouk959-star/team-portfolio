@@ -6,7 +6,7 @@ export default function Hero() {
   const section = useReveal('hero');
 
   return (
-    <section ref={section} id="hero" className="relative pt-40 pb-20 px-6 overflow-hidden">
+    <section ref={section} id="hero" className="relative min-h-[100svh] pt-28 pb-14 px-4 sm:pt-36 sm:pb-20 sm:px-6 lg:pt-40 lg:pb-20 overflow-hidden scroll-mt-16 md:scroll-mt-20">
       {/* Background decoration */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full -z-10 opacity-20 pointer-events-none">
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-accent/10 rounded-full blur-[120px]" />
@@ -23,7 +23,7 @@ export default function Hero() {
               SYSTEM STATUS: OPTIMIZED
             </div>
             
-            <h1 data-reveal className="text-[clamp(2rem,10vw,3rem)] md:text-7xl font-bold leading-[1.1] mb-6 gradient-text">
+            <h1 data-reveal className="text-[clamp(2rem,9vw,3rem)] font-bold leading-[1.08] mb-6 gradient-text sm:text-5xl lg:text-7xl">
               Engineering the Architecture of Digital Scale.
             </h1>
             
@@ -33,15 +33,15 @@ export default function Hero() {
               built on clean code and future-proof logic.
             </p>
             
-            <div data-reveal className="flex flex-col sm:flex-row gap-4">
+            <div data-reveal className="flex flex-col gap-3 sm:flex-row sm:gap-4">
               <Magnet>
-                <a href="#contact" className="px-8 py-4 rounded-lg bg-accent text-accent-fg font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-all group">
-                  Consult Our Engineers
+                <a href="#team-moment" className="min-h-11 whitespace-nowrap px-6 py-3 sm:px-8 sm:py-4 rounded-lg bg-accent text-accent-fg font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-all group">
+                  Meet the Team
                   <ChevronRight className="w-4 h-4 motion-safe:group-hover:translate-x-1 transition-transform" />
                 </a>
               </Magnet>
-              <a href="#case-studies" className="px-8 py-4 rounded-lg bg-surface border border-line text-foreground font-bold flex items-center justify-center gap-2 hover:bg-elevated transition-all">
-                View Case Studies
+              <a href="#projects" className="min-h-11 px-6 py-3 sm:px-8 sm:py-4 rounded-lg bg-surface border border-line text-foreground font-bold flex items-center justify-center gap-2 hover:bg-elevated transition-all">
+                View Projects
               </a>
             </div>
           </div>

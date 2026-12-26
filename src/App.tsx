@@ -6,7 +6,7 @@ import SmoothScroll from './components/SmoothScroll';
 import WhyUs from './components/WhyUs';
 import Team from './components/Team';
 import CaseStudies from './components/CaseStudies';
-import Contact from './components/Contact';
+import TeamPhoto from './components/TeamPhoto';
 import Footer from './components/Footer';
 
 export default function App() {
@@ -15,14 +15,14 @@ export default function App() {
       <IntroOverlay>
         <CircuitBackground />
       </IntroOverlay>
-      <div className="relative z-10">
+      <div className="relative z-10 min-w-0">
         <Navbar />
         <main>
           <Hero />
           <WhyUs />
           <Team />
           <CaseStudies />
-          <Contact />
+          <TeamPhoto />
         </main>
         <Footer />
       </div>

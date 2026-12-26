@@ -24,9 +24,9 @@ export default function WhyUs() {
   const section = useReveal();
 
   return (
-    <section ref={section} id="why-us" className="py-32 px-6">
+    <section ref={section} id="why-us" className="scroll-mt-16 py-20 px-4 sm:py-24 sm:px-6 md:scroll-mt-20 lg:py-32">
       <div className="max-w-7xl mx-auto">
-        <div data-reveal className="mb-20 max-w-2xl">
+        <div data-reveal className="mb-12 max-w-2xl sm:mb-16 lg:mb-20">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
             Beyond Development.<br />
             <span className="text-accent">Engineering Excellence.</span>
@@ -37,7 +37,7 @@ export default function WhyUs() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid gap-5 sm:gap-6 md:grid-cols-3 md:gap-8">
           {features.map((feature) => (
             <SpotlightCard key={feature.title}>
               <div className="w-12 h-12 rounded-lg bg-elevated flex items-center justify-center mb-6 text-accent">

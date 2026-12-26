@@ -1,103 +1,198 @@
-import { caseStudies } from '../data/projects';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { caseStudies, type CaseStudy } from '../data/projects';
 import { useReveal } from './useReveal';
-import { ArrowUpRight, Server, Layout, Smartphone, Cloud } from 'lucide-react';
+
+function ProjectRow({
+  project,
+  index,
+  onOpenGallery,
+}: {
+  project: CaseStudy;
+  index: number;
+  onOpenGallery: (project: CaseStudy) => void;
+}) {
+  const { title, arabicLabel, stack, stats } = project;
+  const isCopyLeft = index === 1;
+  const galleryCount = project.gallery && project.gallery.length > 1 ? project.gallery.length : 0;
+  const preview = (
+    <div className="bg-[#121215] border border-[#27272A] rounded-2xl overflow-hidden aspect-video">
+      <img
+        src={project.cover}
+        alt={`${title} preview`}
+        loading="lazy"
+        decoding="async"
+        onLoad={() => ScrollTrigger.refresh(true)}
+        className="w-full h-full object-cover object-top motion-safe:transition-transform motion-safe:duration-500 motion-safe:hover:scale-[1.015]"
+      />
+    </div>
+  );
+
+  return (
+    <article
+      data-reveal
+      className="grid grid-cols-1 gap-6 border-t border-[#27272A] py-10 sm:py-14 lg:grid-cols-12 lg:gap-12 lg:py-20 items-center"
+    >
+      <div className={`min-w-0 ${isCopyLeft ? 'lg:col-span-7 lg:order-2' : 'lg:col-span-7'}`}>
+        {galleryCount ? (
+          <button
+            type="button"
+            onClick={() => onOpenGallery(project)}
+            aria-label={`Open ${title} gallery`}
+            className="block w-full cursor-pointer rounded-2xl text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          >
+            {preview}
+          </button>
+        ) : preview}
+      </div>
+
+      <div className={`min-w-0 ${isCopyLeft ? 'lg:col-span-5 lg:order-1' : 'lg:col-span-5'}`}>
+        <div className="mb-5 flex flex-wrap items-center gap-3">
+          <span className="font-mono text-xs text-[#A1A1AA]" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <span className="text-xs text-[#A1A1AA]">{project.category}</span>
+          <span className="shrink-0 rounded-full border border-[#27272A] px-2.5 py-1 font-mono text-[11px] text-[#A1A1AA]">
+            {project.language}
+          </span>
+        </div>
+
+        <h3 className="flex flex-wrap items-baseline gap-3 text-2xl font-bold text-[#FAFAFA] sm:text-3xl">
+          {title}
+          {arabicLabel && (
+            <span dir="rtl" lang="ar" className="text-xl text-[#A1A1AA]">
+              {arabicLabel}
+            </span>
+          )}
+        </h3>
+        <p className="mt-3 text-sm leading-6 text-[#A1A1AA]">{project.description}</p>
+
+        {stats ? (
+          <dl className="mt-6 grid grid-cols-3 gap-2 border-y border-[#27272A] py-5">
+            {stats.map(({ value, label }) => (
+              <div key={label} className="min-w-0">
+                <dd className="whitespace-nowrap tabular-nums text-base font-semibold text-[#FAFAFA] sm:text-lg xl:text-xl">{value}</dd>
+                <dt className="mt-1 text-[10px] leading-4 text-[#A1A1AA] sm:text-xs sm:leading-5">{label}</dt>
+              </div>
+            ))}
+          </dl>
+        ) : (
+          <ul className="mt-5 space-y-2 text-sm leading-6 text-[#A1A1AA]">
+            {project.highlights.slice(0, 3).map(item => (
+              <li key={item} className="flex items-baseline gap-2">
+                <span aria-hidden="true" className="size-1 shrink-0 rounded-full bg-[#A1A1AA]" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <div className="mt-6 flex flex-wrap gap-2 font-mono text-[11px] text-[#A1A1AA]">
+          {stack.map(tech => (
+            <span key={tech} className="rounded-full border border-[#27272A] px-2.5 py-1">
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        <div className="mt-7 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
+          <a
+            href={project.demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={'Open ' + title + ' live demo'}
+            className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-white px-4 text-sm font-bold text-[#09090B] hover:bg-[#E4E4E7] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:w-auto"
+          >
+            Live Demo
+            <ArrowUpRight aria-hidden="true" className="size-4" />
+          </a>
+          {galleryCount > 0 && (
+            <button
+              type="button"
+              onClick={() => onOpenGallery(project)}
+              className="min-h-11 w-full rounded-lg border border-[#27272A] px-4 text-sm font-medium text-[#FAFAFA] hover:bg-[#27272A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:w-auto"
+            >
+              View Gallery ({galleryCount})
+            </button>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
 
 export default function CaseStudies() {
   const section = useReveal();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [galleryProject, setGalleryProject] = useState<CaseStudy | null>(null);
+
+  useEffect(() => {
+    if (galleryProject && !dialog.current?.open) dialog.current?.showModal();
+    if (!galleryProject && dialog.current?.open) dialog.current.close();
+  }, [galleryProject]);
+
+  useEffect(() => {
+    const settle = () => ScrollTrigger.refresh(true);
+    const frame = requestAnimationFrame(settle);
+    window.addEventListener('load', settle);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('load', settle);
+    };
+  }, []);
 
   return (
-    <section ref={section} id="case-studies" className="py-32 px-6 bg-transparent">
-      <div className="max-w-7xl mx-auto">
-        <div data-reveal className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-          <div className="max-w-2xl">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">Proven Track Record.</h2>
-            <p className="text-muted text-lg">
-              Demonstrating excellence through a logic-first narrative and data-driven results.
-            </p>
-          </div>
-          <div className="text-[10px] font-mono text-muted uppercase tracking-widest">
-            Selected Works / 2024-2025
-          </div>
-        </div>
-
-        <div className="grid gap-20">
-          {caseStudies.map((study, index) => (
-            <div
-              data-reveal
-              key={index}
-              className="grid lg:grid-cols-2 gap-12 items-start"
-            >
-              <div className="order-2 lg:order-1">
-                <h3 className="text-2xl md:text-3xl font-bold mb-8 flex items-center gap-3">
-                  {study.title}
-                  <ArrowUpRight className="w-6 h-6 text-accent opacity-50" />
-                </h3>
-                
-                <div className="space-y-8">
-                  <div>
-                    <h4 className="text-xs font-mono text-accent uppercase tracking-widest mb-3">The Problem</h4>
-                    <p className="text-muted leading-relaxed">{study.problem}</p>
-                  </div>
-                  
-                  <div>
-                    <h4 className="text-xs font-mono text-accent uppercase tracking-widest mb-3">The Solution</h4>
-                    <p className="text-muted leading-relaxed">{study.solution}</p>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-6 pt-4">
-                    <div className="flex gap-3">
-                      <Server className="w-5 h-5 text-muted shrink-0" />
-                      <div>
-                        <div className="text-[10px] font-mono text-muted uppercase mb-1">Backend</div>
-                        <div className="text-xs text-foreground">{study.stack.backend.join(", ")}</div>
-                      </div>
-                    </div>
-                    <div className="flex gap-3">
-                      <Layout className="w-5 h-5 text-muted shrink-0" />
-                      <div>
-                        <div className="text-[10px] font-mono text-muted uppercase mb-1">Frontend</div>
-                        <div className="text-xs text-foreground">{study.stack.frontend.join(", ")}</div>
-                      </div>
-                    </div>
-                    <div className="flex gap-3">
-                      <Smartphone className="w-5 h-5 text-muted shrink-0" />
-                      <div>
-                        <div className="text-[10px] font-mono text-muted uppercase mb-1">Mobile</div>
-                        <div className="text-xs text-foreground">{study.stack.mobile.join(", ")}</div>
-                      </div>
-                    </div>
-                    <div className="flex gap-3">
-                      <Cloud className="w-5 h-5 text-muted shrink-0" />
-                      <div>
-                        <div className="text-[10px] font-mono text-muted uppercase mb-1">Infrastructure</div>
-                        <div className="text-xs text-foreground">{study.stack.infra.join(", ")}</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="pt-6 border-t border-line">
-                    <div className="inline-block px-4 py-2 rounded bg-elevated border border-line text-accent font-bold text-sm">
-                      Impact: {study.impact}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="order-1 lg:order-2 glass-card aspect-video relative group overflow-hidden">
-                <img
-                  src={study.image}
-                  loading="lazy"
-                  decoding="async"
-                  alt={study.title}
-                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 motion-safe:group-hover:scale-105 transition-all duration-700"
-                  referrerPolicy="no-referrer"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-page/80 to-transparent opacity-60" />
-              </div>
-            </div>
+    <section ref={section} id="projects" className="scroll-mt-16 bg-transparent px-4 py-20 sm:scroll-mt-20 sm:px-6 sm:py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl">
+        <h2 data-reveal className="mb-4 text-4xl font-bold md:text-5xl">Selected Projects</h2>
+        <div>
+          {caseStudies.map((project, index) => (
+            <ProjectRow
+              key={project.id}
+              project={project}
+              index={index}
+              onOpenGallery={setGalleryProject}
+            />
           ))}
         </div>
       </div>
+
+      <dialog
+        ref={dialog}
+        onClose={() => setGalleryProject(null)}
+        aria-label={galleryProject ? `${galleryProject.title} gallery` : 'Project gallery'}
+        data-lenis-prevent
+        className="m-auto max-h-[90dvh] max-w-5xl overflow-y-auto rounded-2xl border border-[#27272A] bg-[#121215] p-4 text-[#FAFAFA] backdrop:bg-black/80"
+      >
+        {galleryProject && galleryProject.gallery && (
+          <div>
+            <div className="mb-3 flex items-center justify-between gap-4">
+              <h3 className="font-bold">{galleryProject.title}</h3>
+              <button
+                type="button"
+                onClick={() => dialog.current?.close()}
+                className="min-h-11 rounded-md border border-[#27272A] px-3 text-sm text-[#A1A1AA] hover:text-[#FAFAFA]"
+              >
+                Close
+              </button>
+            </div>
+            <div className="grid gap-3">
+              {galleryProject.gallery.map((image, imageIndex) => (
+                <img
+                  key={image}
+                  src={image}
+                  alt={`${galleryProject.title} screenshot ${imageIndex + 1}`}
+                  loading="lazy"
+                  decoding="async"
+                  onLoad={() => ScrollTrigger.refresh(true)}
+                  className="w-full rounded-xl border border-[#27272A] object-contain"
+                />
+              ))}
+            </div>
+          </div>
+        )}
+      </dialog>
     </section>
   );
 }

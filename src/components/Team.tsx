@@ -6,9 +6,9 @@ export default function Team() {
   const section = useReveal();
 
   return (
-    <section ref={section} id="team" className="py-32 px-6">
+    <section ref={section} id="team" className="scroll-mt-16 py-20 px-4 sm:py-24 sm:px-6 md:scroll-mt-20 lg:py-32">
       <div className="max-w-7xl mx-auto">
-        <div data-reveal className="mb-20 text-center">
+        <div data-reveal className="mb-12 text-center sm:mb-16 lg:mb-20">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">Meet Our Team</h2>
           <p className="text-muted text-lg max-w-2xl mx-auto">
             A collective of strategic thinkers and high-performance engineers
@@ -16,41 +16,64 @@ export default function Team() {
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
           {team.map((member) => (
             <div
               data-reveal
               key={member.name}
-              className="group"
+              className="h-full"
             >
-              <div className="glass-card p-4 hover:bg-elevated transition-all duration-500">
-                <div className="aspect-square rounded-lg overflow-hidden mb-6 relative">
+              <div className="glass-card h-full flex flex-col p-4 hover:bg-elevated transition-all duration-500">
+                <div className="aspect-[4/5] rounded-lg overflow-hidden mb-6 relative">
                   <img
                     src={member.image}
                     alt={member.name}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 motion-safe:group-hover:scale-110 transition-all duration-700"
+                    className="w-full h-full object-cover object-top"
                     referrerPolicy="no-referrer"
                   />
-                  <div className="absolute inset-0 bg-linear-to-t from-page/60 to-transparent team-social transition-opacity flex items-end justify-center pb-6 gap-4">
-                    <a
-                      href={member.social.linkedin}
-                      aria-label={`View ${member.name} on LinkedIn`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="size-8 pointer-coarse:size-11 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent rounded-full bg-surface backdrop-blur-md flex items-center justify-center hover:bg-elevated transition-colors"
-                    >
-                      <Linkedin className="w-4 h-4 text-foreground" />
-                    </a>
-                  </div>
                 </div>
 
                 <h3 className="text-lg font-bold text-foreground mb-1">
                   {member.name}
                 </h3>
-                <div className="text-xs font-mono text-accent uppercase tracking-widest mb-3">
+                <div className="text-xs font-mono text-accent uppercase tracking-widest mb-6">
                   {member.role}
+                </div>
+
+                <div className="mt-auto grid grid-cols-2 gap-2">
+                  <a
+                    href={member.social.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View ${member.name} on LinkedIn`}
+                    className="min-h-[44px] whitespace-nowrap px-1.5 border border-[#27272A] rounded-md bg-[#121215] text-[#FAFAFA] flex items-center justify-center gap-1.5 text-xs sm:text-sm font-medium hover:bg-[#27272A] transition-colors"
+                  >
+                    <Linkedin className="w-4 h-4" />
+                    <span>LinkedIn</span>
+                  </a>
+                  {member.portfolioUrl ? (
+                    <a
+                      href={member.portfolioUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View ${member.name} portfolio`}
+                      className="min-h-[44px] whitespace-nowrap px-1.5 border border-[#FAFAFA]/30 rounded-md bg-[#FAFAFA] text-[#09090B] flex items-center justify-center text-xs sm:text-sm font-semibold hover:bg-[#E4E4E7] transition-colors"
+                    >
+                      Portfolio
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled
+                      aria-disabled="true"
+                      title="Portfolio coming soon"
+                      className="min-h-[44px] whitespace-nowrap px-1.5 border border-[#27272A] rounded-md bg-[#121215] text-[#A1A1AA] opacity-60 flex items-center justify-center text-xs sm:text-sm font-medium cursor-not-allowed"
+                    >
+                      Portfolio
+                    </button>
+                  )}
                 </div>
               </div>
             </div>

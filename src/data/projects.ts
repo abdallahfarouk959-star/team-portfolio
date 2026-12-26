@@ -1,42 +1,73 @@
+import dawaiCover from '../assets/projects/dawaii/cover.webp';
+import etqanCover from '../assets/projects/etqan/cover.webp';
+import aswanCover from '../assets/projects/eha/cover.webp';
+
 export interface CaseStudy {
+  id: string;
   title: string;
-  problem: string;
-  solution: string;
-  impact: string;
-  stack: {
-    backend: string[];
-    frontend: string[];
-    mobile: string[];
-    infra: string[];
-  };
-  image: string;
+  arabicLabel?: string;
+  category: string;
+  language: string;
+  demo: string;
+  cover: string;
+  gallery?: string[];
+  description: string;
+  highlights: string[];
+  stack: string[];
+  stats?: { value: string; label: string }[];
 }
 
 export const caseStudies: CaseStudy[] = [
   {
-    title: "NexaStream: Optimizing Real-Time Data Throughput",
-    problem: "The client faced 40% user churn due to legacy infrastructure latency and an unintuitive mobile UI.",
-    solution: "We re-architected the backend into a microservices pattern and deployed a native Flutter application to unify the cross-platform experience.",
-    impact: "99.9% uptime achieved and a 150% increase in user retention within the first quarter.",
-    stack: {
-      backend: ["Node.js", "Go", "PostgreSQL"],
-      frontend: ["React", "TypeScript"],
-      mobile: ["Flutter", "Dart"],
-      infra: ["AWS", "Kubernetes", "Terraform"]
-    },
-    image: "https://picsum.photos/seed/tech1/800/600"
+    id: 'dawai',
+    title: 'Dawai',
+    arabicLabel: 'دوائي',
+    category: 'Full-Stack HealthTech Platform',
+    language: 'AR · RTL',
+    demo: 'https://dawai-ivory.vercel.app/',
+    cover: dawaiCover,
+    description: 'Helps users in Egypt explore medicine prices, compare potential alternatives, and review safety warnings.',
+    highlights: [
+      'Medicine search and price comparison',
+      'Drug alternatives and safety warnings',
+      'Location-based pharmacy discovery',
+    ],
+    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'FastAPI', 'SQLAlchemy', 'SQLite', 'Supabase', 'Leaflet', 'Cloudflare R2'],
+    stats: [
+      { value: '30,401', label: 'Medicines & products' },
+      { value: '26,661', label: 'Product images' },
+      { value: '189', label: 'Safety rules' },
+    ],
   },
   {
-    title: "QuantumPay: Scaling Fintech Infrastructure",
-    problem: "Transaction processing bottlenecks during peak hours led to significant revenue loss and customer frustration.",
-    solution: "Implemented a distributed event-driven architecture using Kafka and optimized database indexing for high-concurrency writes.",
-    impact: "Reduced processing latency by 85% and handled 10x peak load without performance degradation.",
-    stack: {
-      backend: ["Java", "Spring Boot", "Kafka"],
-      frontend: ["Next.js", "Tailwind"],
-      mobile: ["Swift", "Kotlin"],
-      infra: ["GCP", "Docker", "Redis"]
-    },
-    image: "https://picsum.photos/seed/tech2/800/600"
-  }
+    id: 'etqan',
+    title: 'ETQAN',
+    arabicLabel: 'إتقان',
+    category: 'Full-Stack EdTech Platform',
+    language: 'AR · RTL',
+    demo: 'https://etqan-staging.etqan-ao.workers.dev/',
+    cover: etqanCover,
+    description: 'Helps university students study course materials, take interactive exams, and review their results.',
+    highlights: [
+      'Subject and study material browsing',
+      'Interactive exams and results review',
+      'Student dashboard and guest access',
+    ],
+    stack: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'Cloudflare Workers', 'R2', 'KaTeX'],
+  },
+  {
+    id: 'egypt-holiday-aswan',
+    title: 'Egypt Holiday Aswan',
+    category: 'Travel & Tourism Web App',
+    language: 'EN · FR',
+    demo: 'https://egyptholidaysaswan.com/',
+    cover: aswanCover,
+    description: 'Discover Egypt through curated tour packages, destination guides, and Nile cruise experiences.',
+    highlights: [
+      'Destination and tour browsing',
+      'Nile cruise catalog and details',
+      'Travel packages and special offers',
+    ],
+    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Express', 'i18next', 'Motion', 'Vercel'],
+  },
 ];

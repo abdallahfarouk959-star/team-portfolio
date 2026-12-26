@@ -34,10 +34,20 @@
 @layer base {
   html {
     background: var(--bg);
+    overflow-x: clip;
+    scroll-padding-top: 4rem;
+  }
+
+  @media (min-width: 48rem) {
+    html {
+      scroll-padding-top: 5rem;
+    }
   }
 
   body {
     @apply bg-page text-foreground font-sans antialiased selection:bg-accent selection:text-accent-fg;
+    min-width: 320px;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, h5, h6 {

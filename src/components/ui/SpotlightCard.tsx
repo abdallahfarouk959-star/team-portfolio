@@ -16,7 +16,7 @@ export default function SpotlightCard({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div data-reveal className="glass-card relative p-8" onPointerMove={move}
+    <div data-reveal className="glass-card relative p-5 sm:p-6" onPointerMove={move}
       onPointerLeave={hide} onPointerCancel={hide}>
       <span ref={light} aria-hidden="true"
         className="pointer-events-none absolute -left-48 -top-48 size-96 bg-radial from-white/7 to-transparent to-70% opacity-0 transition-opacity duration-200 motion-reduce:hidden" />
