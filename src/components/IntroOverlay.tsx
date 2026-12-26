@@ -7,9 +7,10 @@ const reducedMotion = '(prefers-reduced-motion: reduce)';
 function initialVisit() {
   try {
     if (sessionStorage.getItem(seenKey) === '1') return 'seen';
-    return matchMedia(reducedMotion).matches ? 'reduced' : 'play';
-  } catch {
-    return 'seen';
+    return window.matchMedia(reducedMotion).matches ? 'reduced' : 'play';
+  } catch (error) {
+    console.warn('Unable to read the AO Nexus intro session state.', error);
+    return 'play';
   }
 }
 
@@ -18,24 +19,23 @@ export default function IntroOverlay({ children }: { children: ReactNode }) {
 
   const finish = useCallback(() => setVisit('seen'), []);
 
-  // Only write after React commits the first visit. StrictMode may call the initializer twice.
-  useLayoutEffect(() => {
-    if (visit === 'seen') return;
+  const markSeen = useCallback(() => {
     try {
       sessionStorage.setItem(seenKey, '1');
-    } catch {
-      setVisit('seen');
+    } catch (error) {
+      console.warn('Unable to persist the AO Nexus intro session state.', error);
     }
-  }, [visit]);
+  }, []);
 
-  return visit === 'play' ? <Intro onFinish={finish} /> : children;
+  return visit === 'play' ? <Intro onFinish={finish} onStarted={markSeen} /> : children;
 }
 
-function Intro({ onFinish }: { onFinish: () => void }) {
+function Intro({ onFinish, onStarted }: { onFinish: () => void; onStarted: () => void }) {
   const lenis = useLenis();
   const dialog = useRef<HTMLDialogElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const skip = useRef<() => void>(() => {});
+  const started = useRef(false);
 
   // ReactLenis creates its instance after mount. Lock native scrolling until then.
   useLayoutEffect(() => {
@@ -66,8 +66,21 @@ function Intro({ onFinish }: { onFinish: () => void }) {
       exitTimer = window.setTimeout(onFinish, ms);
     }
     skip.current = () => fade(200);
-    overlay.showModal();
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== 'Escape' || !overlay.open) return;
+      event.preventDefault();
+      skip.current();
+    }
+
+    try {
+      overlay.showModal();
+    } catch (error) {
+      console.error('Unable to open the AO Nexus intro dialog.', error);
+      onFinish();
+      return;
+    }
     preference.addEventListener('change', onFinish);
+    document.addEventListener('keydown', onKeyDown);
 
     // Defer side effects past the development-only setup/cleanup probe.
     queueMicrotask(async () => {
@@ -97,10 +110,26 @@ function Intro({ onFinish }: { onFinish: () => void }) {
       try {
         const [renderer, montserrat] = await Promise.all([import('./intro/introCanvas'), fonts]);
         if (active && exitTimer === undefined) {
-          stop = renderer.playIntro(canvas.current!, montserrat, () => fade(600));
+          stop = renderer.playIntro(
+            canvas.current!,
+            montserrat,
+            () => fade(600),
+            () => {
+              if (started.current) return;
+              started.current = true;
+              onStarted();
+            },
+            (error) => {
+              console.error('AO Nexus intro playback failed.', error);
+              onFinish();
+            },
+          );
         }
-      } catch {
-        if (active) onFinish();
+      } catch (error) {
+        if (active) {
+          console.error('Unable to load the AO Nexus intro renderer.', error);
+          onFinish();
+        }
       }
     });
 
@@ -110,21 +139,22 @@ function Intro({ onFinish }: { onFinish: () => void }) {
       clearTimeout(exitTimer);
       clearTimeout(fontTimer);
       preference.removeEventListener('change', onFinish);
+      document.removeEventListener('keydown', onKeyDown);
       if (fontLink) {
         fontLink.onload = fontLink.onerror = null;
         fontLink.remove();
       }
       overlay.close();
     };
-  }, [onFinish]);
+  }, [onFinish, onStarted]);
 
   return (
     <dialog ref={dialog} aria-label="AO Nexus introduction"
       onCancel={event => { event.preventDefault(); skip.current(); }}
-      className="fixed inset-0 z-[9999] m-0 h-[100dvh] max-h-none w-full max-w-none overflow-hidden border-0 bg-page p-0 backdrop:bg-transparent">
+      className="fixed inset-0 z-[9999] m-0 h-screen h-[100dvh] max-h-none w-full max-w-none overflow-hidden border-0 bg-page p-0 pb-[env(safe-area-inset-bottom)] backdrop:bg-transparent">
       <canvas ref={canvas} aria-hidden="true" className="block size-full" />
       <button type="button" aria-label="Skip intro" onClick={() => skip.current()}
-        className="absolute right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] min-h-11 rounded-full px-5 text-sm text-muted hover:text-accent focus-visible:outline-accent">
+        className="absolute right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] min-h-11 rounded-full px-5 text-sm text-muted transition-transform hover:text-accent active:scale-[0.97] focus-visible:outline-accent">
         Skip
       </button>
     </dialog>

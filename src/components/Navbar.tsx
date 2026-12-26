@@ -49,14 +49,14 @@ export default function Navbar() {
   return (
     <nav aria-label="Main" className="fixed inset-x-0 top-0 z-50 border-b border-line bg-[#09090B]/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-3 sm:px-5 md:h-20 md:px-6">
-        <a href="#hero" onClick={closeMenu} className="flex min-h-11 items-center gap-2 whitespace-nowrap font-semibold tracking-widest text-accent sm:gap-3">
+        <a href="#hero" onClick={closeMenu} className="flex min-h-11 items-center gap-2 whitespace-nowrap font-semibold tracking-widest text-accent transition-transform active:scale-[0.97] sm:gap-3">
           <img src={mark} className="h-7 w-auto" alt="AO Nexus logo" />
           AO NEXUS
         </a>
         <button
           type="button"
           ref={toggle}
-          className="flex size-11 shrink-0 items-center justify-center rounded-lg transition-colors hover:bg-elevated md:hidden"
+          className="flex size-11 shrink-0 items-center justify-center rounded-lg transition-transform hover:bg-elevated active:scale-[0.97] md:hidden"
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
           aria-controls="main-links"
@@ -71,12 +71,12 @@ export default function Navbar() {
         >
           {links.map(([href, label]) => (
             <a key={href} href={href} onClick={closeMenu}
-              className="flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-muted transition-colors hover:bg-elevated hover:text-accent">
+              className="flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-muted transition-colors hover:bg-elevated hover:text-accent active:scale-[0.99]">
               {label}
             </a>
           ))}
           <a href="#team-moment" onClick={closeMenu}
-            className="flex min-h-11 whitespace-nowrap items-center justify-center rounded-full bg-accent px-4 py-3 text-center text-sm font-bold text-accent-fg transition-opacity hover:opacity-90 md:px-5">
+            className="flex min-h-11 whitespace-nowrap items-center justify-center rounded-full bg-accent px-4 py-3 text-center text-sm font-bold text-accent-fg transition-transform hover:opacity-90 active:scale-[0.97] md:px-5">
             Meet the Team
           </a>
         </div>

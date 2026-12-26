@@ -1,14 +1,30 @@
+import { useRef } from 'react';
+import { gsap } from 'gsap';
+import { useGSAP } from '@gsap/react';
 import { useReveal } from './useReveal';
 import Magnet from './ui/Magnet';
-import { ChevronRight, Terminal } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 
 export default function Hero() {
   const section = useReveal('hero');
+  const visual = useRef<HTMLDivElement>(null);
+
+  useGSAP(() => {
+    const media = gsap.matchMedia();
+    media.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', () => {
+      gsap.fromTo(visual.current, { y: 12 }, {
+        y: -12,
+        ease: 'none',
+        scrollTrigger: { trigger: section.current, start: 'top top', end: 'bottom top', scrub: true },
+      });
+    });
+    return () => media.revert();
+  }, { scope: section });
 
   return (
     <section ref={section} id="hero" className="relative min-h-[100svh] pt-28 pb-14 px-4 sm:pt-36 sm:pb-20 sm:px-6 lg:pt-40 lg:pb-20 overflow-hidden scroll-mt-16 md:scroll-mt-20">
       {/* Background decoration */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full -z-10 opacity-20 pointer-events-none">
+      <div ref={visual} className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full -z-10 opacity-20 pointer-events-none">
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-accent/10 rounded-full blur-[120px]" />
         <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-muted/10 rounded-full blur-[120px]" />
       </div>
@@ -35,12 +51,12 @@ export default function Hero() {
             
             <div data-reveal className="flex flex-col gap-3 sm:flex-row sm:gap-4">
               <Magnet>
-                <a href="#team-moment" className="min-h-11 whitespace-nowrap px-6 py-3 sm:px-8 sm:py-4 rounded-lg bg-accent text-accent-fg font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-all group">
+                <a href="#team-moment" className="min-h-12 whitespace-nowrap px-6 py-3 sm:px-8 sm:py-4 rounded-lg bg-accent text-accent-fg font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-all active:scale-[0.97] group">
                   Meet the Team
                   <ChevronRight className="w-4 h-4 motion-safe:group-hover:translate-x-1 transition-transform" />
                 </a>
               </Magnet>
-              <a href="#projects" className="min-h-11 px-6 py-3 sm:px-8 sm:py-4 rounded-lg bg-surface border border-line text-foreground font-bold flex items-center justify-center gap-2 hover:bg-elevated transition-all">
+              <a href="#projects" className="min-h-12 px-6 py-3 sm:px-8 sm:py-4 rounded-lg bg-surface border border-line text-foreground font-bold flex items-center justify-center gap-2 hover:bg-elevated transition-all active:scale-[0.97]">
                 View Projects
               </a>
             </div>

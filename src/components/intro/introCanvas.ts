@@ -23,8 +23,14 @@ const outlines = [[pA, pathLength(A_PATH)], [pO, pathLength(O_PATH)]] as const;
 type Node3D = { x: number; y: number; z: number; c: number; s: number };
 type Trace = { p: number[][]; cum: number[]; L: number; d: number; ph: number; k: number };
 
-export function playIntro(canvas: HTMLCanvasElement, montserrat: boolean, finish: () => void) {
-  const ctx = canvas.getContext('2d', { alpha: false })!;
+export function playIntro(
+  canvas: HTMLCanvasElement,
+  montserrat: boolean,
+  finish: () => void,
+  onStarted: () => void,
+  onError: (error: unknown) => void,
+) {
+  const ctx = canvas.getContext('2d', { alpha: false });
   if (!ctx) throw new Error('Canvas unavailable');
 
   const FONT = (montserrat ? 'Montserrat, ' : '') + 'Inter, Arial, sans-serif';
@@ -39,8 +45,9 @@ export function playIntro(canvas: HTMLCanvasElement, montserrat: boolean, finish
 
   // Work in design units, extending the background beyond the central lockup in portrait.
   function resize() {
-    const width = Math.max(canvas.clientWidth, 1);
-    const height = Math.max(canvas.clientHeight, 1);
+    const viewport = window.visualViewport;
+    const width = Math.max(canvas.clientWidth || viewport?.width || window.innerWidth, 1);
+    const height = Math.max(canvas.clientHeight || viewport?.height || window.innerHeight, 1);
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     const pixelsWide = Math.round(width * dpr);
     const pixelsHigh = Math.round(height * dpr);
@@ -452,27 +459,57 @@ export function playIntro(canvas: HTMLCanvasElement, montserrat: boolean, finish
   let frame = 0;
   let previous = performance.now();
   const start = previous;
+  let active = true;
+  let started = false;
+  let observer: ResizeObserver | undefined;
+
+  function stop() {
+    active = false;
+    cancelAnimationFrame(frame);
+    observer?.disconnect();
+    window.removeEventListener('resize', syncViewport);
+    window.visualViewport?.removeEventListener('resize', syncViewport);
+  }
+
+  function syncViewport() {
+    try {
+      resize();
+      renderFrame((previous - start) / 1000, 0);
+    } catch (error) {
+      stop();
+      onError(error);
+    }
+  }
 
   function animate(now: number) {
-    const elapsed = Math.max(0, (now - start) / 1000);
-    if (elapsed >= 5.8) {
-      finish();
-      return;
+    if (!active) return;
+    try {
+      if (!started) {
+        started = true;
+        onStarted();
+      }
+      const elapsed = Math.max(0, (now - start) / 1000);
+      if (elapsed >= 5.8) {
+        stop();
+        finish();
+        return;
+      }
+      renderFrame(elapsed, Math.max(0, Math.min(0.05, (now - previous) / 1000)));
+      previous = now;
+      frame = requestAnimationFrame(animate);
+    } catch (error) {
+      stop();
+      onError(error);
     }
-    renderFrame(elapsed, Math.max(0, Math.min(0.05, (now - previous) / 1000)));
-    previous = now;
-    frame = requestAnimationFrame(animate);
   }
 
   renderFrame(0, 0);
-  const observer = new ResizeObserver(() => {
-    resize();
-    renderFrame((previous - start) / 1000, 0);
-  });
-  observer.observe(canvas);
+  if (typeof ResizeObserver !== 'undefined') {
+    observer = new ResizeObserver(syncViewport);
+    observer.observe(canvas);
+  }
+  window.addEventListener('resize', syncViewport, { passive: true });
+  window.visualViewport?.addEventListener('resize', syncViewport, { passive: true });
   frame = requestAnimationFrame(animate);
-  return () => {
-    cancelAnimationFrame(frame);
-    observer.disconnect();
-  };
+  return stop;
 }

@@ -8,6 +8,7 @@ import Team from './components/Team';
 import CaseStudies from './components/CaseStudies';
 import TeamPhoto from './components/TeamPhoto';
 import Footer from './components/Footer';
+import ScrollProgress from './components/ScrollProgress';
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
       </IntroOverlay>
       <div className="relative z-10 min-w-0">
         <Navbar />
+        <ScrollProgress />
         <main>
           <Hero />
           <WhyUs />

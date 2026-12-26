@@ -20,7 +20,7 @@ function renderTraces(ctx: CanvasRenderingContext2D, scale: number, mobile: bool
   ctx.lineJoin = 'round';
 
   // Route parallel groups of three, staggering their turns and terminals.
-  for (let i = 0; i < (mobile ? 3 : 9); i++) {
+  for (let i = 0; i < (mobile ? 6 : 9); i++) {
     const group = Math.floor(i / 3);
     const lane = i % 3;
     const x = spacing * (i + 0.8 + group * 0.6);
@@ -53,7 +53,9 @@ function renderTraces(ctx: CanvasRenderingContext2D, scale: number, mobile: bool
       ctx.strokeStyle = 'rgba(255,255,255,0.045)';
       ctx.lineWidth = scale * (mobile ? 3 : 5);
       ctx.stroke();
-      ctx.strokeStyle = i % 2 ? 'rgba(195,195,195,0.16)' : 'rgba(255,255,255,0.19)';
+      ctx.strokeStyle = mobile
+        ? (i % 2 ? 'rgba(195,195,195,0.2)' : 'rgba(255,255,255,0.23)')
+        : (i % 2 ? 'rgba(195,195,195,0.16)' : 'rgba(255,255,255,0.19)');
       ctx.lineWidth = scale;
       ctx.stroke();
 
@@ -85,6 +87,7 @@ export default function CircuitBackground() {
     let size = 0;
     let frame: number | undefined;
     let previous = 0;
+    let mobile = false;
 
     function restore() {
       // Only copy the small patches covered by the previous sprites.
@@ -108,7 +111,7 @@ export default function CircuitBackground() {
         const t = (d - a.distance) / (b.distance - a.distance);
         pulse.left = Math.round(a.x + (b.x - a.x) * t - size / 2);
         pulse.top = Math.round(a.y + (b.y - a.y) * t - size / 2);
-        ctx!.globalAlpha = 0.72 * Math.min(1, d / size, (length - d) / size);
+        ctx!.globalAlpha = (mobile ? 0.82 : 0.72) * Math.min(1, d / size, (length - d) / size);
         ctx!.drawImage(sprite, pulse.left, pulse.top, size, size);
       }
       ctx!.globalAlpha = 1;
@@ -134,7 +137,7 @@ export default function CircuitBackground() {
       if (pulses.length && layer.width === width && layer.height === height) return;
       canvas.width = layer.width = width;
       canvas.height = layer.height = height;
-      const mobile = canvas.clientWidth < 640;
+      mobile = canvas.clientWidth < 640;
       size = Math.round((mobile ? 12 : 17) * scale);
       pulses = renderTraces(lines!, scale, mobile);
       ctx!.drawImage(layer, 0, 0);
