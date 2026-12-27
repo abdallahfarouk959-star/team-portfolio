@@ -45,7 +45,7 @@ export const team: TeamMember[] = [
   },
   {
     name: "Ahmed Mostafa",
-    role: "Front-End Developer & Graphic Designer",
+    role: "AI/ML Developer & Graphic Designer",
     image: ahmedMostafa,
     social: {
       linkedin: "https://www.linkedin.com/in/ahmed-mostafa-a96486380/",
