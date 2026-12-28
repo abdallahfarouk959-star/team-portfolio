@@ -1,114 +1,81 @@
-import { useRef } from 'react';
-import { gsap } from 'gsap';
-import { useGSAP } from '@gsap/react';
-import { useReveal } from './useReveal';
-import Magnet from './ui/Magnet';
-import { ChevronRight } from 'lucide-react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { ArrowDown, ArrowDownRight, Globe2 } from 'lucide-react';
+import { team } from '../data/team';
 
-export default function Hero() {
-  const section = useReveal('hero');
-  const visual = useRef<HTMLDivElement>(null);
+const aswanTime = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: true,
+});
 
-  useGSAP(() => {
-    const media = gsap.matchMedia();
-    media.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', () => {
-      gsap.fromTo(visual.current, { y: 12 }, {
-        y: -12,
-        ease: 'none',
-        scrollTrigger: { trigger: section.current, start: 'top top', end: 'bottom top', scrub: true },
-      });
+function LocalTime() {
+  const [time, setTime] = useState(() => aswanTime.format(new Date()));
+  useEffect(() => {
+    const timer = setInterval(() => setTime(aswanTime.format(new Date())), 10000);
+    return () => clearInterval(timer);
+  }, []);
+  return <span className="local-time"><Globe2 size={18} /> Aswan, Egypt <span>{time}</span></span>;
+}
+
+function printName(name: string) {
+  const [first, last] = name.split(' ');
+  const shared = team.filter(member => member.name.startsWith(first + ' ')).length > 1;
+  return shared ? first + ' ' + last[0] + '.' : first;
+}
+
+// Offset the prints independently so their edges don't line up like a grid.
+const tilts = [-12, -6, -9, -2, 4, 8, 5, 13];
+const offsets = [39, 21, 10, 0, 3, 12, 21, 38];
+
+export default function Hero({ onSelect }: { onSelect: (index: number) => void }) {
+  const hero = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      entry.target.classList.toggle('paused', !entry.isIntersecting);
     });
-    return () => media.revert();
-  }, { scope: section });
+    observer.observe(hero.current!);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section ref={section} id="hero" className="relative min-h-[100svh] pt-28 pb-14 px-4 sm:pt-36 sm:pb-20 sm:px-6 lg:pt-40 lg:pb-20 overflow-hidden scroll-mt-16 md:scroll-mt-20">
-      {/* Background decoration */}
-      <div ref={visual} className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full -z-10 opacity-20 pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-accent/10 rounded-full blur-[120px]" />
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-muted/10 rounded-full blur-[120px]" />
-      </div>
-
-      <div className="max-w-7xl mx-auto">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <div data-reveal className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-line text-xs font-mono text-accent mb-6">
-              <span className="relative flex h-2 w-2">
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-status"></span>
-              </span>
-              SYSTEM STATUS: OPTIMIZED
-            </div>
-            
-            <h1 data-reveal className="text-[clamp(2rem,9vw,3rem)] font-bold leading-[1.08] mb-6 gradient-text sm:text-5xl lg:text-7xl">
-              Engineering the Architecture of Digital Scale.
-            </h1>
-            
-            <p data-reveal className="text-lg md:text-xl text-muted mb-10 max-w-xl leading-relaxed">
-              We transform complex business challenges into high-performance digital products. 
-              From agile startups to enterprise ecosystems, we deliver custom full-stack solutions 
-              built on clean code and future-proof logic.
-            </p>
-            
-            <div data-reveal className="flex flex-col gap-3 sm:flex-row sm:gap-4">
-              <Magnet>
-                <a href="#team-moment" className="min-h-12 whitespace-nowrap px-6 py-3 sm:px-8 sm:py-4 rounded-lg bg-accent text-accent-fg font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-all active:scale-[0.97] group">
-                  Meet the Team
-                  <ChevronRight className="w-4 h-4 motion-safe:group-hover:translate-x-1 transition-transform" />
-                </a>
-              </Magnet>
-              <a href="#projects" className="min-h-12 px-6 py-3 sm:px-8 sm:py-4 rounded-lg bg-surface border border-line text-foreground font-bold flex items-center justify-center gap-2 hover:bg-elevated transition-all active:scale-[0.97]">
-                View Projects
-              </a>
-            </div>
-          </div>
-
-          <div data-reveal className="relative hidden lg:block">
-            <div className="glass-card p-1 bg-surface">
-              <div className="bg-page rounded-lg overflow-hidden border border-line">
-                <div className="flex items-center gap-2 px-4 py-3 border-b border-line bg-surface">
-                  <div className="flex gap-1.5">
-                    <div className="w-3 h-3 rounded-full bg-muted" />
-                    <div className="w-3 h-3 rounded-full bg-muted/70" />
-                    <div className="w-3 h-3 rounded-full bg-muted/40" />
-                  </div>
-                  <div className="text-[10px] font-mono text-muted ml-4">AO Nexus</div>
-                </div>
-                <div className="p-6 font-mono text-sm leading-relaxed">
-                  <div className="text-muted">import</div> <span className="text-foreground">{"{ ScalableSystem }"}</span> <div className="text-muted inline">from</div> <span className="text-accent">"@ao-nexus/core"</span>;
-                  <br /><br />
-                  <span className="text-muted">// Initialize high-performance engine</span>
-                  <br />
-                  <span className="text-muted">const</span> <span className="text-foreground">engine</span> = <span className="text-muted">new</span> <span className="text-accent">ScalableSystem</span>({"{ "}
-                  <br />
-                  &nbsp;&nbsp;<span className="text-foreground">architecture</span>: <span className="text-accent">'microservices'</span>,
-                  <br />
-                  &nbsp;&nbsp;<span className="text-foreground">velocity</span>: <span className="text-accent">'agile'</span>,
-                  <br />
-                  &nbsp;&nbsp;<span className="text-foreground">cleanCode</span>: <span className="text-muted">true</span>
-                  <br />
-                  {"}"});
-                  <br /><br />
-                  <span className="text-foreground">engine</span>.<span className="text-muted">deploy</span>().<span className="text-muted">then</span>(() ={">"} {"{"}
-                  <br />
-                  &nbsp;&nbsp;<span className="text-foreground">console</span>.<span className="text-muted">log</span>(<span className="text-accent">'Scale achieved.'</span>);
-                  <br />
-                  {"}"});
-                </div>
-              </div>
-            </div>
-            
-            {/* Floating stats */}
-            <div className="absolute -bottom-6 -left-6 glass-card p-4 bg-surface/90 backdrop-blur-xl">
-              <div className="text-2xl font-bold text-foreground">99.9%</div>
-              <div className="text-[10px] font-mono text-muted uppercase tracking-widest">System Uptime</div>
-            </div>
-            <div className="absolute -top-6 -right-6 glass-card p-4 bg-surface/90 backdrop-blur-xl">
-              <div className="text-2xl font-bold text-accent">150%</div>
-              <div className="text-[10px] font-mono text-muted uppercase tracking-widest">Retention Growth</div>
-            </div>
+    <section id="hero" ref={hero}>
+      <div className="stage">
+        <div className="headline">
+          <svg className="rays ink" viewBox="0 0 80 76" aria-hidden="true">
+            <path pathLength="1" d="M65 33 Q56 13 54 6 M44 46 Q20 25 13 23 M32 68 Q13 63 5 65" />
+          </svg>
+          <h1 aria-label="AO Nexus">
+            {Array.from('AO NEXUS', (char, i) => (
+              <span key={i} aria-hidden="true" style={{ animationDelay: i * 42 + 'ms' }}>{char}</span>
+            ))}
+          </h1>
+          <div className="note" aria-hidden="true">That’s us!
+            <svg className="ink" viewBox="0 0 114 98">
+              <path pathLength="1" d="M100 5 C122 49 63 51 67 26 C71 7 103 43 24 86 M45 87 L19 89 L27 64" />
+            </svg>
           </div>
         </div>
+        <div className="prints">
+          {team.map((member, i) => (
+            <button key={member.name} className="print-slot" onClick={() => onSelect(i)} aria-label={'Meet ' + member.name}
+              style={{
+                '--angle': tilts[i] + 'deg', '--offset': offsets[i] + '%',
+                '--start': (3.5 - i) * 79 + '%', '--delay': Math.abs(i - 3.5) * 85 + 220 + 'ms',
+                '--phase': i * -1.23 + 's', '--travel': (i % 2 ? 1 : -1) * (14 + Math.abs(i - 3.5) * 6) + '%',
+              } as CSSProperties}>
+              <span className="print-float">
+                <span className="print">
+                  <img src={member.portrait} alt="" width="360" height="420" draggable={false} />
+                  <span>{printName(member.name)}</span>
+                </span>
+              </span>
+            </button>
+          ))}
+        </div>
       </div>
+      <div className="hero-copy">
+        <p>We’re eight people in Aswan, Egypt, building web apps, mobile apps and AI models together.</p>
+        <a className="pill primary" href="#team">Meet the team <ArrowDown size={19} /></a>
+      </div>
+      <div className="wrap hero-foot"><LocalTime /><a href="#team">Scroll to explore <ArrowDownRight size={18} /></a></div>
     </section>
   );
 }

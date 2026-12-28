@@ -25,15 +25,13 @@ type Trace = { p: number[][]; cum: number[]; L: number; d: number; ph: number; k
 
 export function playIntro(
   canvas: HTMLCanvasElement,
-  montserrat: boolean,
   finish: () => void,
-  onStarted: () => void,
   onError: (error: unknown) => void,
 ) {
   const ctx = canvas.getContext('2d', { alpha: false });
   if (!ctx) throw new Error('Canvas unavailable');
 
-  const FONT = (montserrat ? 'Montserrat, ' : '') + 'Inter, Arial, sans-serif';
+  const FONT = '"DM Sans", Arial, sans-serif';
   const R = createRng(11);
   const S = 0.62;
   let W = 0, H = 0, CX = 0, CY = 0;
@@ -48,20 +46,20 @@ export function playIntro(
     const viewport = window.visualViewport;
     const width = Math.max(canvas.clientWidth || viewport?.width || window.innerWidth, 1);
     const height = Math.max(canvas.clientHeight || viewport?.height || window.innerHeight, 1);
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(2400000 / (width * height)));
     const pixelsWide = Math.round(width * dpr);
     const pixelsHigh = Math.round(height * dpr);
     if (W && canvas.width === pixelsWide && canvas.height === pixelsHigh) return;
     canvas.width = pixelsWide;
     canvas.height = pixelsHigh;
-    small = width < 640;
+    small = Math.min(width, height) < 640;
     N = small ? 55 : 95;
-    const scale = Math.min(width / (small ? 1120 : 1220), height / 1080);
+    const scale = Math.min(width / (small ? 1120 : 1220), height / 1080, 1);
     pixelScale = scale * dpr;
     W = width / scale;
     H = height / scale;
     CX = W / 2;
-    CY = H / 2 - (H > 1250 ? 95 : 70);
+    CY = H / 2 - 95;
     ctx.setTransform(pixelScale, 0, 0, pixelScale, 0, 0);
     background = ctx.createRadialGradient(CX, H / 2, 0, CX, H / 2, Math.hypot(CX, H / 2));
     background.addColorStop(0, '#0E0E0E');
@@ -407,7 +405,7 @@ export function playIntro(
     if (sa > 0) {
       ctx.globalAlpha = sa;
       ctx.shadowBlur = 0;
-      ctx.font = `500 ${small ? 37 : 29}px ${FONT}`;
+      ctx.font = `500 ${small ? 42 : 29}px ${FONT}`;
       ctx.fillStyle = "rgb(195,195,195)";
       ctx.textAlign = "center";
       if ("letterSpacing" in ctx) ctx.letterSpacing = small ? "2px" : "6px";
@@ -460,7 +458,6 @@ export function playIntro(
   let previous = performance.now();
   const start = previous;
   let active = true;
-  let started = false;
   let observer: ResizeObserver | undefined;
 
   function stop() {
@@ -484,10 +481,6 @@ export function playIntro(
   function animate(now: number) {
     if (!active) return;
     try {
-      if (!started) {
-        started = true;
-        onStarted();
-      }
       const elapsed = Math.max(0, (now - start) / 1000);
       if (elapsed >= 5.8) {
         stop();

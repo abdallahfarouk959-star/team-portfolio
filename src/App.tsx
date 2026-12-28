@@ -1,33 +1,40 @@
-import CircuitBackground from './components/CircuitBackground';
+import { useEffect, useState } from 'react';
 import IntroOverlay from './components/IntroOverlay';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import SmoothScroll from './components/SmoothScroll';
-import WhyUs from './components/WhyUs';
-import Team from './components/Team';
+import Team, { Profile } from './components/Team';
 import CaseStudies from './components/CaseStudies';
-import TeamPhoto from './components/TeamPhoto';
-import Footer from './components/Footer';
-import ScrollProgress from './components/ScrollProgress';
+import SkillsStrip from './components/SkillsStrip';
+import About from './components/About';
 
 export default function App() {
+  const [member, setMember] = useState<number | null>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      }
+    });
+    document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <SmoothScroll>
-      <IntroOverlay>
-        <CircuitBackground />
-      </IntroOverlay>
-      <div className="relative z-10 min-w-0">
-        <Navbar />
-        <ScrollProgress />
-        <main>
-          <Hero />
-          <WhyUs />
-          <Team />
-          <CaseStudies />
-          <TeamPhoto />
-        </main>
-        <Footer />
-      </div>
-    </SmoothScroll>
+    <>
+      <IntroOverlay />
+      <Navbar />
+      <main>
+        <Hero onSelect={setMember} />
+        <Team onSelect={setMember} />
+        <SkillsStrip />
+        <CaseStudies />
+        <About />
+      </main>
+
+      {member !== null && <Profile index={member} onSelect={setMember} onClose={() => setMember(null)} />}
+    </>
   );
 }

@@ -1,20 +1,9 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# AO Nexus
 
-# Run and deploy your AI Studio app
+Team portfolio built with React, TypeScript and Vite.
 
-This contains everything you need to run your app locally.
+Run `npm ci` and `npm run dev` to start locally. Use `npm run lint` to check types and `npm run build` to build the static site in `dist/`.
 
-View your app in AI Studio: https://ai.studio/apps/872a6446-bdd7-4e92-90e5-e14be1a55cad
+Team profiles and projects live in `src/data/`. Each profile has a small portrait for the opening scene and an original photo for the full profile.
 
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Project previews use local full-page WebP screenshots. Update the desktop and mobile images in each project's folder under `src/assets/projects/` when its homepage changes. The live demo link opens the actual app in a new tab.

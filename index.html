@@ -4,12 +4,24 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>AO Nexus | Engineering &amp; Design Team</title>
-    <meta name="description" content="Meet the AO Nexus team and explore our work in web and mobile development, AI, design, and cloud infrastructure." />
+    <meta name="description" content="Meet the eight people behind AO Nexus, a design and development team building web and mobile apps in Aswan, Egypt." />
     <meta property="og:title" content="AO Nexus | Engineering &amp; Design Team" />
-    <meta property="og:description" content="Meet the AO Nexus team and explore our work in web and mobile development, AI, design, and cloud infrastructure." />
+    <meta property="og:description" content="Meet the eight people behind AO Nexus, a design and development team building web and mobile apps in Aswan, Egypt." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary" />
-    <meta name="theme-color" content="#09090B" />
+    <meta name="theme-color" content="#fafafa" />
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        html:has(#root:empty) { background: #09090b }
+      }
+    </style>
+    <script>
+      const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
+      let theme = prefersDark ? 'dark' : 'light';
+      try { theme = localStorage.getItem('ao-theme') || theme; } catch {}
+      document.documentElement.dataset.theme = theme;
+      if (theme === 'dark') document.querySelector('meta[name="theme-color"]').content = '#111111';
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
