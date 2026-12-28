@@ -43,6 +43,13 @@
 body { margin: 0; overflow-x: clip }
 button, summary { cursor: pointer }
 button, a, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+@media (any-pointer: fine) and (forced-colors: none) {
+  :root { --arrow: url('./assets/cursors/black.svg') 14 2 }
+  :root[data-theme=dark], .intro { --arrow: url('./assets/cursors/white.svg') 14 2 }
+  :root, dialog, dialog::backdrop { cursor: var(--arrow), auto }
+  a[href], button, summary { cursor: var(--arrow), pointer }
+  .browser-window { cursor: var(--arrow), zoom-in }
+}
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px }
 .wrap { width: min(calc(100% - 2 * var(--margin)), 1520px); margin-inline: auto }
 .pill, .round, .text-link {
